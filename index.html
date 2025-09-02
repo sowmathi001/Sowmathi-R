@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dream Projects & Vision</title>
+  <style>
+    body{margin:0;font-family:sans-serif;background:#0f1724;color:#eee}
+    .container{max-width:900px;margin:auto;padding:20px}
+    header{display:flex;justify-content:space-between;align-items:center}
+    h1{margin:0;font-size:20px}
+    .btn{padding:6px 12px;border:0;border-radius:6px;cursor:pointer}
+    .hero{margin:20px 0;display:grid;gap:20px}
+    .card{background:#1a2233;padding:15px;border-radius:10px}
+    .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+    .project{padding:10px;background:#202a3d;border-radius:8px;cursor:pointer}
+    footer{text-align:center;margin-top:20px;color:#999;font-size:12px}
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Dream Projects & Vision</h1>
+    <button id="themeBtn" class="btn">Toggle Theme</button>
+  </header>
+
+  <section class="hero">
+    <div class="card">
+      <h2>My Vision</h2>
+      <p id="visionText">I design and build projects that solve real problems with delightful user experiences.</p>
+      <textarea id="visionEdit" placeholder="Edit your vision..." style="width:100%;margin:10px 0"></textarea>
+      <button class="btn" id="applyVision">Apply</button>
+      <button class="btn" id="resetVision">Reset</button>
+    </div>
+    <div class="card">
+      <h2>Stats</h2>
+      <p>Projects: <span id="statProjects">0</span></p>
+    </div>
+  </section>
+
+  <h2>Projects</h2>
+  <div class="grid" id="projectsGrid"></div>
+
+  <footer>© <span id="year"></span> Dream Projects & Vision</footer>
+</div>
+
+<script>
+const projects=[
+ {title:'OpenNotes',desc:'Lightweight note app'},
+ {title:'PocketFit',desc:'Workout mobile app'},
+ {title:'SightAI',desc:'Accessibility toolkit'}
+];
+const grid=document.getElementById('projectsGrid');
+function render(){
+  grid.innerHTML='';
+  projects.forEach(p=>{
+    const d=document.createElement('div');
+    d.className='project';
+    d.textContent=p.title+" — "+p.desc;
+    grid.appendChild(d);
+  });
+  document.getElementById('statProjects').textContent=projects.length;
+}
+render();
+
+// Vision save
+const visionText=document.getElementById('visionText');
+const visionEdit=document.getElementById('visionEdit');
+document.getElementById('applyVision').onclick=()=>{if(visionEdit.value)visionText.textContent=visionEdit.value};
+document.getElementById('resetVision').onclick=()=>{visionText.textContent='I design and build projects...';visionEdit.value=''};
+
+// Theme toggle
+let light=false;
+document.getElementById('themeBtn').onclick=()=>{
+  document.body.style.background=light?'#0f1724':'#f4f4f4';
+  document.body.style.color=light?'#eee':'#222';
+  light=!light;
+};
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
